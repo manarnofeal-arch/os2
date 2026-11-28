@@ -12,7 +12,7 @@ jobs:
     name: Compile C++ Code
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Compile Calculator
         run: g++ main.cpp -o calculator
@@ -21,7 +21,7 @@ jobs:
     name: Test Calculator
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Compile Calculator
         run: g++ main.cpp -o calculator
@@ -48,7 +48,7 @@ jobs:
     name: Build Docker Image
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Build the Docker image
         run: docker build . --file Dockerfile --tag calculator:latest

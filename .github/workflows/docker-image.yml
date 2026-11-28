@@ -1,18 +1,54 @@
-name: Docker Image CI
+name: C++ Calculator CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
 
-  build:
-
+  compile:
+    name: Compile C++ Code
     runs-on: ubuntu-latest
-
     steps:
-    - uses: actions/checkout@v4
-    - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag my-image-name:$(date +%s)
+      - uses: actions/checkout@v4
+
+      - name: Compile Calculator
+        run: g++ main.cpp -o calculator
+
+  test:
+    name: Test Calculator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile Calculator
+        run: g++ main.cpp -o calculator
+
+      - name: Test Addition
+        run: |
+          output=$(echo -e "10\n+\n5" | ./calculator)
+          echo "$output"
+          echo "$output" | grep -q "Result = 15"
+
+      - name: Test Subtraction
+        run: |
+          output=$(echo -e "10\n-\n5" | ./calculator)
+          echo "$output"
+          echo "$output" | grep -q "Result = 5"
+
+      - name: Test Division by Zero
+        run: |
+          output=$(echo -e "10\n/\n0" | ./calculator)
+          echo "$output"
+          echo "$output" | grep -q "Error: Cannot divide by zero!"
+
+  docker-build:
+    name: Build Docker Image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the Docker image
+        run: docker build . --file Dockerfile --tag calculator:latest
